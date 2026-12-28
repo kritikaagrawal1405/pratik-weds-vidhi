@@ -294,31 +294,6 @@
       color: #FFFFFF;
     }
 
-    .customize-pill {
-      position: fixed;
-      top: 14px;
-      left: max(14px, calc(50% - 206px));
-      z-index: 95;
-      background: rgba(255, 251, 247, 0.92);
-      backdrop-filter: blur(8px);
-      color: var(--terracotta);
-      border: 1px solid rgba(179, 83, 57, 0.3);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .customize-pill.hidden {
-      display: none;
-    }
-
     /* ================= SECTION COMMON ================= */
     section {
       position: relative;
@@ -1119,129 +1094,6 @@
       color: var(--text-muted);
     }
 
-    /* ================= CUSTOMIZE DRAWER ================= */
-    #drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1500;
-      background: rgba(31, 18, 13, 0.55);
-      display: none;
-      justify-content: flex-end;
-    }
-
-    #drawer-backdrop.open {
-      display: flex;
-    }
-
-    .drawer-panel {
-      width: 100%;
-      max-width: 400px;
-      height: 100vh;
-      background: #FFFBF7;
-      display: flex;
-      flex-direction: column;
-      font-family: 'Montserrat', sans-serif;
-      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.2);
-    }
-
-    .drawer-header {
-      padding: 16px 18px;
-      border-bottom: 1px solid #EADCD0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #FAF0E6;
-    }
-
-    .drawer-header h3 {
-      font-size: 15px;
-      color: var(--terracotta);
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 18px 28px;
-    }
-
-    .drawer-section {
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px dashed #E5D4C5;
-    }
-
-    .drawer-section h4 {
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin: 8px 0 4px;
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #DECBB9;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 12.5px;
-      background: #FFFFFF;
-    }
-
-    .mini-card {
-      background: #FAF3EB;
-      border: 1px solid #E8D7C8;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .mini-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sm-btn {
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid #D8C1AE;
-      background: #FFFFFF;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-dark);
-      cursor: pointer;
-    }
-
-    .sm-btn.primary {
-      background: var(--terracotta);
-      color: #FFFFFF;
-      border-color: var(--terracotta);
-    }
-
-    .sm-btn.danger {
-      color: #B42318;
-      border-color: #F2B8B5;
-    }
-
-    .drawer-footer {
-      padding: 12px 18px;
-      border-top: 1px solid #EADCD0;
-      background: #FAF0E6;
-      display: flex;
-      gap: 8px;
-    }
-
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1284,9 +1136,6 @@
   <!-- FALLING PETALS -->
   <canvas id="petals-canvas"></canvas>
 
-  <!-- CUSTOMIZE BUTTON (Hide for guests by adding ?guest=1 to your URL) -->
-  <button id="customize-btn" class="customize-pill" onclick="openDrawer()">✏️ Customize</button>
-
   <!-- FLOATING CONTROLS (Petals Toggle + Audio Toggle) -->
   <div class="floating-controls">
     <button id="petals-toggle" class="fab-btn fab-light" title="Toggle Petals" onclick="togglePetals()">
@@ -1314,8 +1163,13 @@
     </button>
   </div>
 
-  <!-- Optional custom audio element -->
+  <!-- Optional custom audio element & hidden YouTube background player -->
   <audio id="bg-audio" loop preload="none"></audio>
+  <div id="yt-bg-player-wrap"
+    style="position:fixed;left:-9999px;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;"
+    aria-hidden="true">
+    <div id="yt-bg-player"></div>
+  </div>
 
   <!-- MAIN INVITATION -->
   <main class="invite-shell">
@@ -1456,164 +1310,117 @@
     <p id="lb-caption" class="lb-caption"></p>
   </div>
 
-  <!-- CUSTOMIZATION DRAWER -->
-  <div id="drawer-backdrop" onclick="closeDrawer(event)">
-    <div class="drawer-panel" onclick="event.stopPropagation()">
-      <div class="drawer-header">
-        <h3>Customize Invitation</h3>
-        <button class="sm-btn" onclick="closeDrawer()">✕ Close</button>
-      </div>
-
-      <div class="drawer-body">
-        <!-- Couple & Date -->
-        <div class="drawer-section">
-          <h4>Couple &amp; Wedding Date</h4>
-          <label class="field-label">Bride Name</label>
-          <input id="cfg-bride" class="field-input" oninput="syncBasicConfig()" />
-          <label class="field-label">Bride Parents</label>
-          <input id="cfg-bride-parents" class="field-input" oninput="syncBasicConfig()" />
-          <label class="field-label">Groom Name</label>
-          <input id="cfg-groom" class="field-input" oninput="syncBasicConfig()" />
-          <label class="field-label">Groom Parents</label>
-          <input id="cfg-groom-parents" class="field-input" oninput="syncBasicConfig()" />
-          <label class="field-label">Wedding Date &amp; Time (ISO)</label>
-          <input id="cfg-date" class="field-input" type="datetime-local" oninput="syncBasicConfig()" />
-          <label class="field-label">WhatsApp RSVP Number (with country code, e.g. 919876543210)</label>
-          <input id="cfg-wa" class="field-input" oninput="syncBasicConfig()" />
-          <label class="field-label">Custom Background Music MP3 URL (optional)</label>
-          <input id="cfg-music" class="field-input" placeholder="Leave blank for built-in soft chime"
-            oninput="syncBasicConfig()" />
-        </div>
-
-        <!-- Ceremonies -->
-        <div class="drawer-section">
-          <h4>Sacred Ceremonies</h4>
-          <div id="cfg-events-list"></div>
-          <button class="sm-btn primary" onclick="addEvent()">+ Add Ceremony</button>
-        </div>
-
-        <!-- Moments Slideshow Manager -->
-        <div class="drawer-section">
-          <h4>Our Beautiful Moments (Slideshow)</h4>
-          <div class="mini-row" style="margin-bottom:10px;">
-            <label class="sm-btn primary" style="cursor:pointer;">
-              + Upload Multiple Photos
-              <input type="file" accept="image/*" multiple style="display:none;" onchange="uploadMomentsFiles(event)" />
-            </label>
-            <button class="sm-btn" onclick="addMomentByUrl()">+ Add Photo URL</button>
-          </div>
-          <div id="cfg-moments-list"></div>
-        </div>
-      </div>
-
-      <div class="drawer-footer">
-        <button class="sm-btn primary" style="flex:1; padding:10px;" onclick="copyConfigJson()">Copy Config
-          JSON</button>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
     /* =========================================================================
-       MASTER CONFIGURATION — Edit here OR via the ✏️ Customize Drawer
+       MASTER CONFIGURATION — Edit here
        ========================================================================= */
     let WEDDING_CONFIG = {
       poem: "WE BECAME ONE..\nTHEY SAID DONE..\nCOME. JOIN THE FUN...",
       blessing: "With the blessings of the God & our respected elders, we joyfully request your gracious presence for the wedding celebration of",
       groom: "Pratik",
-      groomParents: "Son of Mr. Shankar Gyanchandani & Mrs. Kajal gyanchandani",
+      groomParents: "Son of Mr. Shankar Kalachand Gyanchandani & Mrs. Kajal Shankar Gyanchandani",
       bride: "Vidhi",
-      brideParents: "Daughter of Mr. Sanjay Kumar Jain & Mrs. Anusha Jain",
+      brideParents: "Daughter of Late Shri Narayan Das K Bhatia & Mrs. Jaya Narayan Bhatia",
       weddingDateISO: "2027-02-10T19:00",
       // rsvpWhatsapp: "919876543210",
-      musicUrl: "",
+      musicUrl: "audio/Video Project 1 (1).m4a",
       events: [
         {
-          topDate: "DATE & TIME TO BE ANNOUNCED",
+          topDate: "09 February 2027 | 10:00 AM onwards",
           title: "Janeyu",
-          dayLine: "Date to be announced",
-          timeLine: "Time to be announced",
+          dayLine: "Tuesday | 09 Feb 2027",
+          timeLine: "10:00 AM onwards",
           dressCode: "",
-          venue: "Venue to be added",
-          mapUrl: "https://maps.google.com",
+          venue: "Home",
+          mapUrl: "https://maps.app.goo.gl/6qtDLhzNaBDoVtSB9?g_st=aw",
           theme: "olive",
           accent: "#4A5A2B",
-          customImage: "1-janeyu.jpg"
+          customImage: "images/1-janeyu.png"
         },
         {
-          topDate: "FEBRUARY 2027 | 04:00 PM",
-          title: "Sath Sukan",
-          dayLine: "Date to be announced",
+          topDate: "09 FEBRUARY 2027 | 04:00 PM",
+          title: "Haldi & Sath Sukan",
+          dayLine: "Tuesday | 09 Feb 2027",
           timeLine: "04:00 PM",
           dressCode: "",
-          venue: "Venue to be added",
-          mapUrl: "https://maps.google.com",
+          venue: "Home",
+          mapUrl: "https://maps.app.goo.gl/6qtDLhzNaBDoVtSB9?g_st=aw",
           theme: "marigold",
           accent: "#B87A14",
-          customImage: "2-sath-sukan.jpg"
+          customImage: "images/2-sath-sukan.png"
         },
-        {
-          topDate: "DATE & TIME TO BE ANNOUNCED",
-          title: "Haldi Ceremony",
-          dayLine: "Date to be announced",
-          timeLine: "Time to be announced",
-          dressCode: "",
-          venue: "Venue to be added",
-          mapUrl: "https://maps.google.com",
-          theme: "marigold",
-          accent: "#B87A14",
-          customImage: "3-haldi.jpg"
-        },
+        // {
+        //   topDate: "DATE & TIME TO BE ANNOUNCED",
+        //   title: "Haldi Ceremony",
+        //   dayLine: "Date to be announced",
+        //   timeLine: "Time to be announced",
+        //   dressCode: "",
+        //   venue: "Venue to be added",
+        //   mapUrl: "https://maps.google.com",
+        //   theme: "marigold",
+        //   accent: "#B87A14",
+        //   customImage: "images/3-haldi.png"
+        // },
         {
           topDate: "FEBRUARY 10, 2027 | 11:00 AM",
           title: "Shaadi",
           dayLine: "Wednesday  |  10th Feb 2027",
           timeLine: "11:00 AM",
           dressCode: "",
-          venue: "Venue to be added",
-          mapUrl: "https://maps.google.com",
+          venue: "Shagun Party Lawn,Chembur",
+          mapUrl: "https://maps.app.goo.gl/qPKZAPA9dQDQUFsMA",
           theme: "royal",
           accent: "#9E3B2E",
-          customImage: "4-shaadi.jpg"
+          customImage: "images/4-shaadi.png"
         },
-        {
-          topDate: "FEBRUARY 10, 2027 | 05:00 PM",
-          title: "High Tea Party",
-          dayLine: "Wednesday  |  10th Feb 2027",
-          timeLine: "05:00 PM",
-          dressCode: "",
-          venue: "Venue to be added",
-          mapUrl: "https://maps.google.com",
-          theme: "teal",
-          accent: "#1C6B72",
-          customImage: "5-high-tea-party.jpg"
-        }
+        // {
+        //   topDate: "FEBRUARY 10, 2027 | 05:00 PM",
+        //   title: "High Tea Party",
+        //   dayLine: "Wednesday  |  10th Feb 2027",
+        //   timeLine: "05:00 PM",
+        //   dressCode: "",
+        //   venue: "Venue to be added",
+        //   mapUrl: "https://maps.google.com",
+        //   theme: "teal",
+        //   accent: "#1C6B72",
+        //   customImage: "images/5-high-tea-party.jpg"
+        // }
       ],
       moments: [
         {
-          url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80",
+          url: "images/Untitled-1.jpg",
           tag: "Forever Begins",
           caption: "Where every smile feels like home"
         },
         {
-          url: "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=900&q=80",
+          url: "images/Copy of DSC_2999 copy.jpg",
           tag: "The Proposal",
           caption: "A quiet yes that changed everything"
         },
         {
-          url: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+          url: "images/Copy of DSC_3144 copy.jpg",
           tag: "Golden Hour",
           caption: "Two hearts, one timeless journey"
         },
         {
-          url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+          url: "images/Copy of DSC_3442 copy.jpg",
           tag: "Together",
           caption: "Laughter, warmth, and endless memories"
         },
         {
-          url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+          url: "images/Copy of DSC_3931 copy.jpg",
+          tag: "Side by Side",
+          caption: "Hand in hand for all the days to come"
+        },
+        {
+          url: "images/Copy of DSC_4070 copy.jpg",
+          tag: "Pure Joy",
+          caption: "Every moment shines brighter with you"
+        },
+        {
+          url: "images/DSC_3743.JPG",
           tag: "Counting Days",
           caption: "Ready for our biggest celebration yet"
         }
@@ -1631,6 +1438,13 @@
     let webAudioCtx = null;
     let chimeInterval = null;
 
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytWantPlay = false;
+    let ytApiLoading = false;
+    let ytActiveVideoId = "";
+    let ytFailed = false;
+
     /* ================= INIT ================= */
     window.addEventListener("DOMContentLoaded", () => {
       if ("scrollRestoration" in history) {
@@ -1639,14 +1453,13 @@
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
 
-      // Hide customize button if opened with ?guest=1
-      if (new URLSearchParams(window.location.search).get("guest") === "1") {
-        document.getElementById("customize-btn").classList.add("hidden");
-      }
       renderAll();
       initPetals();
       setInterval(updateCountdown, 1000);
       initSwipe();
+
+      const initialYtId = extractYouTubeId(WEDDING_CONFIG.musicUrl);
+      if (initialYtId) initYouTubeAudio(initialYtId);
     });
 
     function renderAll() {
@@ -2042,24 +1855,109 @@
       showToast(petalsEnabled ? "Falling petals enabled" : "Falling petals paused");
     }
 
-    /* ================= AMBIENT AUDIO (Custom MP3 OR Built-in Soft Chime) ================= */
+    /* ================= AMBIENT AUDIO (YouTube / Custom MP3 / Built-in Soft Chime) ================= */
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const match = String(url).trim().match(
+        /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})/
+      );
+      return match ? match[1] : null;
+    }
+
+    function createYouTubePlayer(videoId) {
+      if (!videoId || !(window.YT && window.YT.Player)) return;
+      if (ytPlayer && ytReady && typeof ytPlayer.loadVideoById === "function") {
+        if (ytActiveVideoId !== videoId) {
+          ytActiveVideoId = videoId;
+          ytPlayer.loadVideoById({ videoId });
+        }
+        return;
+      }
+
+      ytActiveVideoId = videoId;
+      ytReady = false;
+      ytPlayer = new YT.Player("yt-bg-player", {
+        height: "1",
+        width: "1",
+        videoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: videoId,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: (e) => {
+            ytReady = true;
+            if (ytWantPlay) {
+              e.target.unMute();
+              e.target.setVolume(80);
+              e.target.playVideo();
+            }
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              audioPlaying = true;
+              updateAudioIcons();
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              audioPlaying = false;
+              updateAudioIcons();
+            } else if (e.data === YT.PlayerState.ENDED && ytWantPlay) {
+              e.target.playVideo();
+            }
+          },
+          onError: () => {
+            ytFailed = true;
+            ytReady = false;
+            if (ytWantPlay) {
+              ytWantPlay = false;
+              startFallbackChime();
+            }
+          }
+        }
+      });
+    }
+
+    function initYouTubeAudio(videoId) {
+      if (!videoId || ytFailed) return;
+      ytActiveVideoId = videoId;
+
+      if (window.YT && window.YT.Player) {
+        createYouTubePlayer(videoId);
+        return;
+      }
+      if (ytApiLoading) return;
+
+      ytApiLoading = true;
+      window.onYouTubeIframeAPIReady = () => {
+        createYouTubePlayer(ytActiveVideoId);
+      };
+
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      tag.onerror = () => {
+        ytFailed = true;
+        ytApiLoading = false;
+        if (ytWantPlay) {
+          ytWantPlay = false;
+          startFallbackChime();
+        }
+      };
+      document.head.appendChild(tag);
+    }
+
     function updateAudioIcons() {
       document.getElementById("audio-icon-on").style.display = audioPlaying ? "block" : "none";
       document.getElementById("audio-icon-off").style.display = audioPlaying ? "none" : "block";
     }
 
-    function startAudio() {
-      const audioEl = document.getElementById("bg-audio");
-      if (WEDDING_CONFIG.musicUrl) {
-        audioEl.src = WEDDING_CONFIG.musicUrl;
-        audioEl.play().then(() => {
-          audioPlaying = true;
-          updateAudioIcons();
-        }).catch(() => { });
-        return;
-      }
-
-      // Soft pentatonic ambient melody via Web Audio API
+    function startFallbackChime() {
       try {
         if (!webAudioCtx) webAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (webAudioCtx.state === "suspended") webAudioCtx.resume();
@@ -2090,158 +1988,57 @@
       } catch (e) { }
     }
 
+    function startAudio() {
+      const url = (WEDDING_CONFIG.musicUrl || "").trim();
+      const ytId = extractYouTubeId(url);
+
+      if (ytId && !ytFailed) {
+        ytWantPlay = true;
+        if (ytPlayer && ytReady) {
+          if (ytActiveVideoId !== ytId) {
+            ytActiveVideoId = ytId;
+            ytPlayer.loadVideoById({ videoId: ytId });
+          }
+          ytPlayer.unMute();
+          ytPlayer.setVolume(80);
+          ytPlayer.playVideo();
+          audioPlaying = true;
+          updateAudioIcons();
+        } else {
+          initYouTubeAudio(ytId);
+        }
+        return;
+      }
+
+      const audioEl = document.getElementById("bg-audio");
+      if (url && !ytId) {
+        audioEl.src = url;
+        audioEl.play().then(() => {
+          audioPlaying = true;
+          updateAudioIcons();
+        }).catch(() => {
+          startFallbackChime();
+        });
+        return;
+      }
+
+      startFallbackChime();
+    }
+
     function stopAudio() {
       audioPlaying = false;
+      ytWantPlay = false;
       updateAudioIcons();
       clearInterval(chimeInterval);
       document.getElementById("bg-audio").pause();
+      if (ytPlayer && ytReady && typeof ytPlayer.pauseVideo === "function") {
+        ytPlayer.pauseVideo();
+      }
     }
 
     function toggleAudio() {
       if (audioPlaying) stopAudio();
       else startAudio();
-    }
-
-    /* ================= CUSTOMIZATION DRAWER ================= */
-    function openDrawer() {
-      document.getElementById("cfg-bride").value = WEDDING_CONFIG.bride;
-      document.getElementById("cfg-bride-parents").value = WEDDING_CONFIG.brideParents;
-      document.getElementById("cfg-groom").value = WEDDING_CONFIG.groom;
-      document.getElementById("cfg-groom-parents").value = WEDDING_CONFIG.groomParents;
-      document.getElementById("cfg-date").value = WEDDING_CONFIG.weddingDateISO;
-      document.getElementById("cfg-wa").value = WEDDING_CONFIG.rsvpWhatsapp;
-      document.getElementById("cfg-music").value = WEDDING_CONFIG.musicUrl;
-      renderDrawerEvents();
-      renderDrawerMoments();
-      document.getElementById("drawer-backdrop").classList.add("open");
-    }
-
-    function closeDrawer() {
-      document.getElementById("drawer-backdrop").classList.remove("open");
-    }
-
-    function syncBasicConfig() {
-      WEDDING_CONFIG.bride = document.getElementById("cfg-bride").value;
-      WEDDING_CONFIG.brideParents = document.getElementById("cfg-bride-parents").value;
-      WEDDING_CONFIG.groom = document.getElementById("cfg-groom").value;
-      WEDDING_CONFIG.groomParents = document.getElementById("cfg-groom-parents").value;
-      WEDDING_CONFIG.weddingDateISO = document.getElementById("cfg-date").value;
-      WEDDING_CONFIG.rsvpWhatsapp = document.getElementById("cfg-wa").value;
-      WEDDING_CONFIG.musicUrl = document.getElementById("cfg-music").value.trim();
-      renderHero();
-      renderScratchHearts();
-      updateCountdown();
-    }
-
-    function renderDrawerEvents() {
-      const box = document.getElementById("cfg-events-list");
-      box.innerHTML = WEDDING_CONFIG.events.map((ev, i) => `
-        <div class="mini-card">
-          <input class="field-input" value="${ev.title}" placeholder="Ceremony Name" oninput="WEDDING_CONFIG.events[${i}].title=this.value; renderEvents();" />
-          <input class="field-input" style="margin-top:6px;" value="${ev.topDate}" placeholder="Header Date & Time" oninput="WEDDING_CONFIG.events[${i}].topDate=this.value; renderEvents();" />
-          <input class="field-input" style="margin-top:6px;" value="${ev.venue}" placeholder="Venue" oninput="WEDDING_CONFIG.events[${i}].venue=this.value; renderEvents();" />
-          <input class="field-input" style="margin-top:6px;" value="${ev.mapUrl}" placeholder="Google Maps Link" oninput="WEDDING_CONFIG.events[${i}].mapUrl=this.value; renderEvents();" />
-          <div class="mini-row">
-            <label class="sm-btn" style="cursor:pointer;">
-              Upload Custom Card
-              <input type="file" accept="image/*" style="display:none;" onchange="uploadEventImage(event, ${i})" />
-            </label>
-            <button class="sm-btn danger" onclick="WEDDING_CONFIG.events.splice(${i},1); renderDrawerEvents(); renderEvents();">Delete</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addEvent() {
-      WEDDING_CONFIG.events.push({
-        topDate: "DECEMBER 30, 2026 | 11:00 AM",
-        title: "Haldi Ceremony",
-        dayLine: "Wednesday | 30th Dec 2026",
-        timeLine: "11:00 AM",
-        dressCode: "Shades of Yellow",
-        venue: "Hotel Courtyard",
-        mapUrl: "https://maps.google.com",
-        theme: "marigold",
-        accent: "#B87A14",
-        customImage: ""
-      });
-      renderDrawerEvents();
-      renderEvents();
-    }
-
-    function uploadEventImage(e, idx) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        WEDDING_CONFIG.events[idx].customImage = reader.result;
-        renderEvents();
-        showToast("Event poster updated");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderDrawerMoments() {
-      const box = document.getElementById("cfg-moments-list");
-      box.innerHTML = WEDDING_CONFIG.moments.map((m, i) => `
-        <div class="mini-card">
-          <div style="display:flex; gap:8px; align-items:center;">
-            <img src="${m.url}" style="width:48px; height:48px; border-radius:8px; object-fit:cover;" />
-            <div style="flex:1;">
-              <input class="field-input" value="${m.tag || ''}" placeholder="Tag (e.g. Engagement)" oninput="WEDDING_CONFIG.moments[${i}].tag=this.value; renderSlideshow();" />
-              <input class="field-input" style="margin-top:5px;" value="${m.caption || ''}" placeholder="Caption" oninput="WEDDING_CONFIG.moments[${i}].caption=this.value; renderSlideshow();" />
-            </div>
-          </div>
-          <div class="mini-row">
-            <button class="sm-btn" onclick="moveMoment(${i}, -1)">↑</button>
-            <button class="sm-btn" onclick="moveMoment(${i}, 1)">↓</button>
-            <button class="sm-btn danger" onclick="WEDDING_CONFIG.moments.splice(${i},1); renderDrawerMoments(); renderSlideshow();">Remove</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function uploadMomentsFiles(e) {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          WEDDING_CONFIG.moments.push({
-            url: reader.result,
-            tag: "Our Moments",
-            caption: ""
-          });
-          renderDrawerMoments();
-          renderSlideshow();
-        };
-        reader.readAsDataURL(file);
-      });
-      showToast(`Added ${files.length} photo(s)`);
-    }
-
-    function addMomentByUrl() {
-      const url = prompt("Paste image URL:");
-      if (!url) return;
-      WEDDING_CONFIG.moments.push({ url: url.trim(), tag: "Memory", caption: "" });
-      renderDrawerMoments();
-      renderSlideshow();
-    }
-
-    function moveMoment(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= WEDDING_CONFIG.moments.length) return;
-      const item = WEDDING_CONFIG.moments.splice(idx, 1)[0];
-      WEDDING_CONFIG.moments.splice(target, 0, item);
-      renderDrawerMoments();
-      renderSlideshow();
-    }
-
-    function copyConfigJson() {
-      const json = JSON.stringify(WEDDING_CONFIG, null, 2);
-      navigator.clipboard.writeText(json).then(() => {
-        showToast("Config JSON copied! Paste into WEDDING_CONFIG");
-      });
     }
 
     function showToast(msg) {

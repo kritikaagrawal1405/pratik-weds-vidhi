@@ -472,8 +472,10 @@
 
     .hearts-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
+      width: 100%;
+      max-width: 392px;
       margin: 0 auto 14px;
     }
 
@@ -504,8 +506,9 @@
     /* Responsive SVG heart mask container */
     .heart-box {
       position: relative;
-      width: 124px;
-      height: 114px;
+      width: 100%;
+      max-width: 124px;
+      aspect-ratio: 124 / 114;
       margin: 0 auto;
     }
 
@@ -529,7 +532,7 @@
 
     .heart-label {
       font-family: 'Cinzel', serif;
-      font-size: 10px;
+      font-size: clamp(8.5px, 2.5vw, 10px);
       letter-spacing: 2px;
       color: var(--text-muted);
       margin-bottom: 2px;
@@ -537,7 +540,7 @@
 
     .heart-value {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 29px;
+      font-size: clamp(22px, 6.8vw, 29px);
       font-weight: 600;
       color: var(--terracotta);
       line-height: 1;
@@ -1471,7 +1474,6 @@
       document.title = `${WEDDING_CONFIG.bride} & ${WEDDING_CONFIG.groom} | Wedding Invitation`;
       document.getElementById('footer-note').innerHTML =
         `With love, ${WEDDING_CONFIG.groom} & ${WEDDING_CONFIG.bride}<br><br><br>Awaiting your presence,<br><br>Ramesh K Gyanchandani<br>Vasu K Gyanchandani<br>Ram K Gyanchandani<br>Shyam K Gyanchandani`;
-  
     }
 
     /* ================= 1. ENVELOPE OPEN ================= */

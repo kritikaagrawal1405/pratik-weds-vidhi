@@ -1433,6 +1433,7 @@
     /* ================= STATE ================= */
     let currentSlide = 0;
     let isSlideshowPlaying = true;
+    let isMomentsInView = false;
     let slideTimer = null;
     const SLIDE_DURATION = 4200;
 
@@ -1460,6 +1461,7 @@
       initPetals();
       setInterval(updateCountdown, 1000);
       initSwipe();
+      initMomentsObserver();
 
       const initialYtId = extractYouTubeId(WEDDING_CONFIG.musicUrl);
       if (initialYtId) initYouTubeAudio(initialYtId);
@@ -1739,7 +1741,7 @@
       bar.style.transition = "none";
       bar.style.width = "0%";
 
-      if (!isSlideshowPlaying || WEDDING_CONFIG.moments.length < 2) return;
+      if (!isSlideshowPlaying || !isMomentsInView || WEDDING_CONFIG.moments.length < 2) return;
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -1766,6 +1768,29 @@
       isSlideshowPlaying = !isSlideshowPlaying;
       document.getElementById("play-pause-btn").textContent = isSlideshowPlaying ? "❚❚" : "▶";
       restartSlideAutoplay();
+    }
+
+    function initMomentsObserver() {
+      const target = document.getElementById("slideshow-viewport");
+      if (!target) return;
+      if (!("IntersectionObserver" in window)) {
+        isMomentsInView = true;
+        restartSlideAutoplay();
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const unlocked = !document.body.classList.contains("locked");
+          const visible = Boolean(entry && entry.isIntersecting && unlocked);
+          if (visible === isMomentsInView) return;
+          isMomentsInView = visible;
+          restartSlideAutoplay();
+        },
+        { threshold: 0.35 }
+      );
+      observer.observe(target);
     }
 
     function initSwipe() {

@@ -1469,8 +1469,9 @@
       renderEvents();
       renderSlideshow();
       document.title = `${WEDDING_CONFIG.bride} & ${WEDDING_CONFIG.groom} | Wedding Invitation`;
-      document.getElementById("footer-note").textContent =
-        `With love, ${WEDDING_CONFIG.groom} & ${WEDDING_CONFIG.bride}`;
+      document.getElementById('footer-note').innerHTML =
+        `With love, ${WEDDING_CONFIG.groom} & ${WEDDING_CONFIG.bride}<br><br><br>Awaiting your presence,<br><br>Ramesh K Gyanchandani<br>Vasu K Gyanchandani<br>Ram K Gyanchandani<br>Shyam K Gyanchandani`;
+  
     }
 
     /* ================= 1. ENVELOPE OPEN ================= */

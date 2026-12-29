@@ -394,11 +394,14 @@
       border-bottom-right-radius: 8px;
     }
 
-    .ganesha-icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 18px;
-      color: #2A1D17;
+    .hero-invocation {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin: 0 auto 20px;
     }
 
     .hero-poem {
@@ -795,274 +798,6 @@
       transform: scale(0.97);
     }
 
-    /* ================= MOMENTS MULTI-PHOTO SLIDESHOW ================= */
-    .slideshow-outer {
-      position: relative;
-      padding: 10px;
-      border: 1px solid rgba(200, 155, 84, 0.45);
-      border-radius: 28px;
-      background: #FFFDFB;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .slideshow-viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #EFE3D5;
-      cursor: pointer;
-      touch-action: pan-y;
-    }
-
-    .slide-item {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.85s ease;
-      pointer-events: none;
-    }
-
-    .slide-item.active {
-      opacity: 1;
-      pointer-events: auto;
-      z-index: 2;
-    }
-
-    .slide-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1);
-      transition: transform 5.5s ease-out;
-    }
-
-    .slide-item.active img {
-      transform: scale(1.07);
-    }
-
-    .slide-gradient {
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 40%;
-      background: linear-gradient(to top, rgba(35, 19, 13, 0.72) 0%, rgba(35, 19, 13, 0) 100%);
-      pointer-events: none;
-    }
-
-    .slide-caption-box {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 18px;
-      text-align: left;
-      color: #FFFFFF;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .slide-tag {
-      display: inline-block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      background: rgba(179, 83, 57, 0.85);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .slide-caption {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 21px;
-      line-height: 1.25;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    }
-
-    .slide-progress-track {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3.5px;
-      background: rgba(255, 255, 255, 0.28);
-      z-index: 6;
-    }
-
-    .slide-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--gold-light);
-    }
-
-    .slide-top-controls {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 6;
-    }
-
-    .slide-counter {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: #FFFFFF;
-      background: rgba(35, 19, 13, 0.45);
-      backdrop-filter: blur(4px);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .slide-mini-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(35, 19, 13, 0.45);
-      backdrop-filter: blur(4px);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .slide-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 6;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 251, 247, 0.82);
-      color: var(--terracotta);
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .slide-prev {
-      left: 10px;
-    }
-
-    .slide-next {
-      right: 10px;
-    }
-
-    .slide-dots {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 14px;
-    }
-
-    .slide-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #DECBB9;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .slide-dot.active {
-      width: 24px;
-      background: var(--terracotta);
-    }
-
-    .thumb-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 2px 4px;
-      scrollbar-width: none;
-    }
-
-    .thumb-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .thumb-item {
-      flex: 0 0 58px;
-      height: 58px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      opacity: 0.6;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .thumb-item.active {
-      border-color: var(--terracotta);
-      opacity: 1;
-      transform: scale(1.04);
-    }
-
-    .thumb-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* ================= FULLSCREEN LIGHTBOX ================= */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(20, 12, 9, 0.94);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    #lightbox.open {
-      display: flex;
-    }
-
-    #lightbox img {
-      max-width: 100%;
-      max-height: 76vh;
-      border-radius: 14px;
-      object-fit: contain;
-    }
-
-    .lb-caption {
-      color: #F9EFE6;
-      font-style: italic;
-      font-size: 20px;
-      margin-top: 14px;
-      text-align: center;
-    }
-
-    .lb-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
     /* ================= WHATSAPP RSVP SECTION ================= */
     .rsvp-card {
       background: #FFFDFB;
@@ -1090,11 +825,79 @@
     }
 
     .footer-note {
-      padding: 24px 20px 84px;
+      padding: 20px 14px 118px;
       text-align: center;
-      font-style: italic;
-      font-size: 17px;
       color: var(--text-muted);
+    }
+
+    .footer-love {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      line-height: 1.25;
+      color: var(--terracotta);
+      margin-bottom: 24px;
+    }
+
+    .awaiting-card {
+      position: relative;
+      background: linear-gradient(180deg, #FAEDE2 0%, #F7E5D7 100%);
+      border: 1px solid rgba(200, 155, 84, 0.48);
+      border-radius: 24px;
+      padding: 38px 22px 34px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .awaiting-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .awaiting-subheading {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 12px;
+    }
+
+    .awaiting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .awaiting-list p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: 0.2px;
+      color: var(--text-dark);
+    }
+
+    .family-rule {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 22px auto 20px;
+    }
+
+    .footer-closing {
+      margin-top: 28px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--maroon);
     }
 
     .toast {
@@ -1185,18 +988,8 @@
         <div class="hero-corner corner-bl"></div>
         <div class="hero-corner corner-br"></div>
 
-        <!-- Ganesha Motif -->
-        <div class="ganesha-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path d="M32 8c-3 3-4 6-2 9 2 2 6 2 8-1" />
-            <path d="M24 18c-8 1-14 8-12 16 1 5 6 8 10 7" />
-            <path d="M40 18c8 1 14 8 12 16-1 5-6 8-10 7" />
-            <path d="M24 22c4-4 12-4 16 0 4 4 4 12 0 17-3 4-9 5-9 10 0 4 4 6 8 4 3-1 4-4 3-6" />
-            <path d="M27 28h2M35 28h2" />
-            <path d="M21 47c4 5 18 7 24 1" />
-          </svg>
-        </div>
+        <!-- Invocation -->
+        <p class="hero-invocation">Satnam Sakhi</p>
 
         <p id="hero-poem" class="hero-poem"></p>
         <p id="hero-blessing" class="hero-blessing"></p>
@@ -1252,41 +1045,6 @@
       <div id="events-list" class="events-list"></div>
     </section>
 
-    <!-- 5. OUR BEAUTIFUL MOMENTS (MULTI-PHOTO SLIDESHOW) -->
-    <section id="moments">
-      <p class="eyebrow">A Glimpse of Us</p>
-      <h2 class="script-heading">Our Beautiful<br />Moments</h2>
-      <div class="star-divider"><span>★</span></div>
-
-      <div class="slideshow-outer">
-        <div class="slideshow-viewport" id="slideshow-viewport">
-          <div class="slide-progress-track">
-            <div class="slide-progress-bar" id="slide-progress-bar"></div>
-          </div>
-
-          <div class="slide-top-controls">
-            <span class="slide-counter" id="slide-counter">1 / 5</span>
-            <div style="display:flex; gap:6px;">
-              <button class="slide-mini-btn" id="play-pause-btn" title="Play/Pause"
-                onclick="event.stopPropagation(); toggleSlideshowPlay()">❚❚</button>
-              <button class="slide-mini-btn" title="Fullscreen"
-                onclick="event.stopPropagation(); openLightbox()">⤢</button>
-            </div>
-          </div>
-
-          <div id="slides-container"></div>
-
-          <button class="slide-nav-btn slide-prev" aria-label="Previous photo"
-            onclick="event.stopPropagation(); stepSlide(-1)">‹</button>
-          <button class="slide-nav-btn slide-next" aria-label="Next photo"
-            onclick="event.stopPropagation(); stepSlide(1)">›</button>
-        </div>
-
-        <div class="slide-dots" id="slide-dots"></div>
-        <div class="thumb-strip" id="thumb-strip"></div>
-      </div>
-    </section>
-
     <!-- 6. WHATSAPP RSVP -->
     <!-- <section id="rsvp">
       <p class="eyebrow">Be Our Guest</p>
@@ -1305,13 +1063,6 @@
 
     <footer class="footer-note" id="footer-note"></footer>
   </main>
-
-  <!-- FULLSCREEN LIGHTBOX -->
-  <div id="lightbox" onclick="closeLightbox()">
-    <button class="lb-close" onclick="closeLightbox()">×</button>
-    <img id="lb-img" src="" alt="Couple moment" onclick="event.stopPropagation()" />
-    <p id="lb-caption" class="lb-caption"></p>
-  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -1390,53 +1141,10 @@
         //   accent: "#1C6B72",
         //   customImage: "images/5-high-tea-party.jpg"
         // }
-      ],
-      moments: [
-        {
-          url: "images/Untitled-1.jpg",
-          tag: "Forever Begins",
-          caption: "Where every smile feels like home"
-        },
-        {
-          url: "images/Copy of DSC_2999 copy.jpg",
-          tag: "The Proposal",
-          caption: "A quiet yes that changed everything"
-        },
-        {
-          url: "images/Copy of DSC_3144 copy.jpg",
-          tag: "Golden Hour",
-          caption: "Two hearts, one timeless journey"
-        },
-        {
-          url: "images/Copy of DSC_3442 copy.jpg",
-          tag: "Together",
-          caption: "Laughter, warmth, and endless memories"
-        },
-        {
-          url: "images/Copy of DSC_3931 copy.jpg",
-          tag: "Side by Side",
-          caption: "Hand in hand for all the days to come"
-        },
-        {
-          url: "images/Copy of DSC_4070 copy.jpg",
-          tag: "Pure Joy",
-          caption: "Every moment shines brighter with you"
-        },
-        {
-          url: "images/DSC_3743.JPG",
-          tag: "Counting Days",
-          caption: "Ready for our biggest celebration yet"
-        }
       ]
     };
 
     /* ================= STATE ================= */
-    let currentSlide = 0;
-    let isSlideshowPlaying = true;
-    let isMomentsInView = false;
-    let slideTimer = null;
-    const SLIDE_DURATION = 4200;
-
     let petalsEnabled = true;
     let audioPlaying = false;
     let webAudioCtx = null;
@@ -1460,8 +1168,6 @@
       renderAll();
       initPetals();
       setInterval(updateCountdown, 1000);
-      initSwipe();
-      initMomentsObserver();
 
       const initialYtId = extractYouTubeId(WEDDING_CONFIG.musicUrl);
       if (initialYtId) initYouTubeAudio(initialYtId);
@@ -1472,10 +1178,37 @@
       renderScratchHearts();
       updateCountdown();
       renderEvents();
-      renderSlideshow();
       document.title = `${WEDDING_CONFIG.bride} & ${WEDDING_CONFIG.groom} | Wedding Invitation`;
-      document.getElementById('footer-note').innerHTML =
-        `With love, ${WEDDING_CONFIG.groom} & ${WEDDING_CONFIG.bride}<br><br><br>Awaiting your presence,<br><br>Ramesh K Gyanchandani<br>Vasu K Gyanchandani<br>Ram K Gyanchandani<br>Shyam K Gyanchandani`;
+      document.getElementById('footer-note').innerHTML = `
+        <p class="footer-love">With love, ${WEDDING_CONFIG.groom} &amp; ${WEDDING_CONFIG.bride}</p>
+        <div class="awaiting-card">
+          <div class="hero-corner corner-tl"></div>
+          <div class="hero-corner corner-tr"></div>
+          <div class="hero-corner corner-bl"></div>
+          <div class="hero-corner corner-br"></div>
+
+          <p class="awaiting-heading">Awaiting Your Presence And Blessings</p>
+          <div class="star-divider" style="margin: 10px auto 16px;"><span>★</span></div>
+          <div class="awaiting-list">
+            <p>Ramesh K Gyanchandani</p>
+            <p>Vasu K Gyanchandani</p>
+            <p>Ram K Gyanchandani</p>
+            <p>Shyam K Gyanchandani</p>
+          </div>
+
+          <div class="family-rule"></div>
+
+          <p class="awaiting-subheading">With Loved Ones:</p>
+          <div class="awaiting-list">
+            <p>Sunil R Gyanchandani</p>
+            <p>Lokesh V Gyanchandani</p>
+            <p>Harsh R Gyanchandani</p>
+            <p>Dev S Gyanchandani</p>
+            <p>Youvan S Gyanchandani</p>
+          </div>
+        </div>
+        <p class="footer-closing">Radhe Radhe</p>
+      `;
     }
 
     /* ================= 1. ENVELOPE OPEN ================= */
@@ -1667,152 +1400,6 @@
         `;
         list.appendChild(block);
       });
-    }
-
-    /* ================= 5. MOMENTS MULTI-PHOTO SLIDESHOW ================= */
-    function renderSlideshow() {
-      const slides = WEDDING_CONFIG.moments;
-      const container = document.getElementById("slides-container");
-      const dots = document.getElementById("slide-dots");
-      const thumbs = document.getElementById("thumb-strip");
-
-      if (!slides.length) return;
-      if (currentSlide >= slides.length) currentSlide = 0;
-
-      container.innerHTML = slides.map((s, i) => `
-        <div class="slide-item ${i === currentSlide ? "active" : ""}" onclick="openLightbox()">
-          <img src="${s.url}" alt="${s.caption || 'Couple photo'}" />
-          <div class="slide-gradient"></div>
-          <div class="slide-caption-box">
-            ${s.tag ? `<span class="slide-tag">${s.tag}</span>` : ""}
-            ${s.caption ? `<p class="slide-caption">${s.caption}</p>` : ""}
-          </div>
-        </div>
-      `).join("");
-
-      dots.innerHTML = slides.map((_, i) => `
-        <button class="slide-dot ${i === currentSlide ? "active" : ""}" aria-label="Slide ${i + 1}" onclick="goToSlide(${i})"></button>
-      `).join("");
-
-      thumbs.innerHTML = slides.map((s, i) => `
-        <div class="thumb-item ${i === currentSlide ? "active" : ""}" onclick="goToSlide(${i})">
-          <img src="${s.url}" alt="Thumbnail ${i + 1}" />
-        </div>
-      `).join("");
-
-      updateSlideUI();
-      restartSlideAutoplay();
-    }
-
-    function updateSlideUI() {
-      const total = WEDDING_CONFIG.moments.length;
-      const thumbs = document.getElementById("thumb-strip");
-      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${total}`;
-      document.querySelectorAll(".slide-item").forEach((el, i) => el.classList.toggle("active", i === currentSlide));
-      document.querySelectorAll(".slide-dot").forEach((el, i) => el.classList.toggle("active", i === currentSlide));
-      document.querySelectorAll(".thumb-item").forEach((el, i) => {
-        el.classList.toggle("active", i === currentSlide);
-        if (i === currentSlide && thumbs) {
-          const thumbsRect = thumbs.getBoundingClientRect();
-          const elRect = el.getBoundingClientRect();
-          const targetLeft =
-            thumbs.scrollLeft +
-            (elRect.left - thumbsRect.left) -
-            (thumbs.clientWidth - el.clientWidth) / 2;
-          thumbs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-        }
-      });
-    }
-
-    function goToSlide(idx) {
-      const total = WEDDING_CONFIG.moments.length;
-      currentSlide = (idx + total) % total;
-      updateSlideUI();
-      restartSlideAutoplay();
-    }
-
-    function stepSlide(delta) {
-      goToSlide(currentSlide + delta);
-    }
-
-    function restartSlideAutoplay() {
-      clearInterval(slideTimer);
-      const bar = document.getElementById("slide-progress-bar");
-      bar.style.transition = "none";
-      bar.style.width = "0%";
-
-      if (!isSlideshowPlaying || !isMomentsInView || WEDDING_CONFIG.moments.length < 2) return;
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          bar.style.transition = `width ${SLIDE_DURATION}ms linear`;
-          bar.style.width = "100%";
-        });
-      });
-
-      slideTimer = setInterval(() => {
-        currentSlide = (currentSlide + 1) % WEDDING_CONFIG.moments.length;
-        updateSlideUI();
-        bar.style.transition = "none";
-        bar.style.width = "0%";
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            bar.style.transition = `width ${SLIDE_DURATION}ms linear`;
-            bar.style.width = "100%";
-          });
-        });
-      }, SLIDE_DURATION);
-    }
-
-    function toggleSlideshowPlay() {
-      isSlideshowPlaying = !isSlideshowPlaying;
-      document.getElementById("play-pause-btn").textContent = isSlideshowPlaying ? "❚❚" : "▶";
-      restartSlideAutoplay();
-    }
-
-    function initMomentsObserver() {
-      const target = document.getElementById("slideshow-viewport");
-      if (!target) return;
-      if (!("IntersectionObserver" in window)) {
-        isMomentsInView = true;
-        restartSlideAutoplay();
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          const unlocked = !document.body.classList.contains("locked");
-          const visible = Boolean(entry && entry.isIntersecting && unlocked);
-          if (visible === isMomentsInView) return;
-          isMomentsInView = visible;
-          restartSlideAutoplay();
-        },
-        { threshold: 0.35 }
-      );
-      observer.observe(target);
-    }
-
-    function initSwipe() {
-      const vp = document.getElementById("slideshow-viewport");
-      let startX = 0;
-      vp.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
-      vp.addEventListener("touchend", (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) stepSlide(dx < 0 ? 1 : -1);
-      });
-    }
-
-    function openLightbox() {
-      const s = WEDDING_CONFIG.moments[currentSlide];
-      if (!s) return;
-      document.getElementById("lb-img").src = s.url;
-      document.getElementById("lb-caption").textContent = s.caption || "";
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
     }
 
     /* ================= 6. WHATSAPP RSVP ================= */
